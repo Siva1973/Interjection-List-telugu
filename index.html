@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn English Interjections (Telugu)</title>
+    <style>
+        :root { --primary: #6C5CE7; --secondary: #00B894; --accent: #FF7675; --bg: #F9FAFB; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--bg); margin: 0; padding: 10px; display: flex; flex-direction: column; align-items: center; }
+        .container { background: white; width: 95%; max-width: 800px; padding: 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        
+        /* Top Navigation */
+        .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 10px; background: #eee; border-radius: 10px; position: sticky; top: 0; z-index: 100; }
+        .nav-btn { padding: 12px 18px; border: none; border-radius: 8px; background: var(--primary); color: white; font-weight: bold; cursor: pointer; }
+        .nav-btn:hover { opacity: 0.9; }
+        .nav-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .page-info { font-weight: bold; font-size: 1.1em; color: #2d3436; }
+
+        h1 { text-align: center; color: var(--primary); font-size: 1.8em; margin: 10px 0; }
+        
+        .card { border: 2px solid #f1f1f1; border-radius: 12px; padding: 15px; margin-bottom: 15px; background: #fff; transition: 0.2s; }
+        .card:hover { border-color: var(--secondary); }
+        
+        .row { display: flex; align-items: center; gap: 15px; margin-bottom: 8px; }
+        .word-text { font-size: 1.6em; font-weight: bold; color: var(--secondary); min-width: 110px; }
+        
+        .meaning-box { flex-grow: 1; border-left: 3px solid var(--accent); padding-left: 12px; }
+        .m-en { font-weight: bold; display: block; color: #333; }
+        .m-te { color: #555; font-size: 0.95em; margin-top: 2px; }
+        
+        .sentence-box { background: #fdf2f2; padding: 12px; border-radius: 8px; margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+        .s-content { flex-grow: 1; }
+        .s-en { font-style: italic; font-weight: 500; display: block; margin-bottom: 4px; color: #2d3436; }
+        .s-te { color: #d35400; font-size: 0.9em; }
+
+        .audio-btn { background: #fff; border: 1px solid #ddd; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2em; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .audio-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-nav">
+        <button id="prevBtn" class="nav-btn" onclick="movePage(-1)">← Prev</button>
+        <div class="page-info" id="pageDisplay">Page 1</div>
+        <button id="nextBtn" class="nav-btn" onclick="movePage(1)">Next →</button>
+    </div>
+
+    <h1>English Interjections (English - తెలుగు)</h1>
+    
+    <div id="content"></div>
+</div>
+
+<script>
+    const data = [
+        {w: "Aha", m_en: "Found it / Understand", m_te: "దొరికింది / అర్థమైంది", s_en: "Aha! I found the hidden toy!", s_te: "ఆహా! దాచిన బొమ్మ నాకు దొరికింది!"},
+        {w: "Alas", m_en: "Expressing sadness", m_te: "విచారం లేదా బాధ", s_en: "Alas! The bird flew away.", s_te: "అయ్యో! ఆ పక్షి ఎగిరిపోయింది."},
+        {w: "Bingo", m_en: "Exactly right", m_te: "ఖచ్చితంగా సరిపోయింది", s_en: "Bingo! You guessed it correctly.", s_te: "బింగో! మీరు సరిగ్గా ఊహించారు."},
+        {w: "Bravo", m_en: "Well done", m_te: "శభాష్ / మెచ్చుకోలు", s_en: "Bravo! You won the race!", s_te: "శభాష్! మీరు పందెంలో గెలిచారు!"},
+        {w: "Brrr", m_en: "Very cold", m_te: "చలి వణుకు", s_en: "Brrr! The water is freezing!", s_te: "అబ్బా! నీరు చాలా చల్లగా ఉంది!"},
+        {w: "Darn", m_en: "Slightly annoyed", m_te: "చిన్నపాటి అసహనం", s_en: "Darn! I missed the bus.", s_te: "అయ్యో! నేను బస్సు మిస్ అయ్యాను."},
+        {w: "Eek", m_en: "Sudden fear", m_te: "అకస్మాత్తుగా భయం", s_en: "Eek! A tiny mouse!", s_te: "ఈక్! ఒక చిన్న ఎలుక!"},
+        {w: "Eureka", m_en: "Discovery joy", m_te: "కనిపెట్టిన సంతోషం", s_en: "Eureka! I solved the sum.", s_te: "యురేకా! నేను లెక్కను పరిష్కరించాను."},
+        {w: "Gosh", m_en: "Surprise", m_te: "ఆశ్చర్యం", s_en: "Gosh! You are so tall now.", s_te: "అమ్మో! నువ్వు ఇప్పుడు చాలా పొడవుగా ఉన్నావు."},
+        {w: "Hello", m_en: "Greeting", m_te: "నమస్కారం / పలకరింపు", s_en: "Hello! How are you?", s_te: "హలో! మీరు ఎలా ఉన్నారు?"},
+        {w: "Hooray", m_en: "Victory joy", m_te: "విజయానందం", s_en: "Hooray! It is a holiday!", s_te: "హర్రే! ఈరోజు సెలవు!"},
+        {w: "Hush", m_en: "Be quiet", m_te: "నిశ్శబ్దంగా ఉండు", s_en: "Hush! The baby is sleeping.", s_te: "హుష్! పాప పడుకుంటోంది."},
+        {w: "Mmm", m_en: "Tasty food", m_te: "రుచికరమైన ఆహారం", s_en: "Mmm! This mango is sweet.", s_te: "మ్మ్మ్! ఈ మామిడి పండు చాలా తియ్యగా ఉంది."},
+        {w: "Oops", m_en: "Small mistake", m_te: "చిన్న పొరపాటు", s_en: "Oops! I spilled the milk.", s_te: "అయ్యో! నేను పాలు కింద పోశాను."},
+        {w: "Ouch", m_en: "Sudden pain", m_te: "అకస్మాత్తుగా నొప్పి", s_en: "Ouch! The thorn pricked me.", s_te: "అబ్బా! ముల్లు గుచ్చుకుంది."},
+        {w: "Phew", m_en: "Relief", m_te: "హమ్మయ్య / ఉపశమనం", s_en: "Phew! The exam is over.", s_te: "హమ్మయ్య! పరీక్ష ముగిసింది."},
+        {w: "Shh", m_en: "Silent", m_te: "నిశ్శబ్దం", s_en: "Shh! Keep quiet in library.", s_te: "ష్! లైబ్రరీలో నిశ్శబ్దంగా ఉండండి."},
+        {w: "Tada", m_en: "Show something new", m_te: "కొత్తది చూపించడం", s_en: "Tada! Look at my new dress!", s_te: "తడా! నా కొత్త డ్రస్సు చూడండి!"},
+        {w: "Ugh", m_en: "Disgust", m_te: "అసహ్యం / విసుగు", s_en: "Ugh! This room is so messy.", s_te: "ఛీ! ఈ గది చాలా అస్తవ్యస్తంగా ఉంది."},
+        {w: "Wow", m_en: "Amazement", m_te: "ఆశ్చర్యం", s_en: "Wow! The rainbow is beautiful.", s_te: "వావ్! ఇంద్రధనుస్సు చాలా బాగుంది."},
+        {w: "Yay", m_en: "Great joy", m_te: "ఎంతో సంతోషం", s_en: "Yay! We are going to the park!", s_te: "యే! మనం పార్కుకు వెళ్తున్నాం!"},
+        {w: "Yuck", m_en: "Bad taste", m_te: "అసహ్యకరమైన రుచి", s_en: "Yuck! I don't like this medicine.", s_te: "ఛీ! నాకు ఈ మందు నచ్చలేదు."},
+        {w: "Yum", m_en: "Delicious", m_te: "చాలా రుచిగా ఉంది", s_en: "Yum! The ice cream is great.", s_te: "యమ్! ఐస్ క్రీమ్ చాలా బాగుంది."},
+        {w: "Yikes", m_en: "Shock or fear", m_te: "అదిరిపోవడం లేదా భయం", s_en: "Yikes! That is a big dog.", s_te: "అమ్మో! అది చాలా పెద్ద కుక్క."},
+        {w: "Whoops", m_en: "Clumsy mistake", m_te: "తెలియక చేసిన తప్పు", s_en: "Whoops! I dropped my hat.", s_te: "అయ్యో! నా టోపీ కింద పడిపోయింది."},
+        {w: "Ah", m_en: "Relaxation", m_te: "ప్రశాంతత", s_en: "Ah! This chair is comfy.", s_te: "ఆ! ఈ కుర్చీ చాలా హాయిగా ఉంది."},
+        {w: "Aw", m_en: "Something cute", m_te: "ముద్దుగా ఉంది", s_en: "Aw! The kitten is so cute.", s_te: "అయ్యో! ఈ పిల్లి పిల్ల ఎంత ముద్దుగా ఉందో."},
+        {w: "Bah", m_en: "Annoyance", m_te: "విసుగు", s_en: "Bah! I don't want to go.", s_te: "ఛీ! నాకు వెళ్లాలని లేదు."},
+        {w: "Doh", m_en: "Stupid mistake", m_te: "తెలివితక్కువ పొరపాటు", s_en: "Doh! I forgot my keys.", s_te: "అయ్యో! నేను నా తాళాలు మర్చిపోయాను."},
+        {w: "Eh", m_en: "Asking again", m_te: "మళ్ళీ అడగడం", s_en: "It is cold today, eh?", s_te: "ఈరోజు చలిగా ఉంది కదా?"}
+    ];
+
+    let currentPage = 1;
+    const itemsPerPage = 5;
+
+    function render() {
+        const div = document.getElementById('content');
+        div.innerHTML = '';
+        const start = (currentPage - 1) * itemsPerPage;
+        const pageData = data.slice(start, start + itemsPerPage);
+
+        pageData.forEach(item => {
+            div.innerHTML += `
+                <div class="card">
+                    <div class="row">
+                        <div class="word-text">${item.w}</div>
+                        <button class="audio-btn" onclick="say('${item.w}')" title="Play Word">🔊</button>
+                        <div class="meaning-box">
+                            <span class="m-en">${item.m_en}</span>
+                            <span class="m-te">${item.m_te}</span>
+                        </div>
+                    </div>
+                    <div class="sentence-box">
+                        <button class="audio-btn" onclick="say('${item.s_en.replace(/'/g, "\\'")}')" title="Play Sentence">🔈</button>
+                        <div class="s-content">
+                            <span class="s-en">"${item.s_en}"</span>
+                            <span class="s-te">${item.s_te}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        const totalPages = Math.ceil(data.length / itemsPerPage);
+        document.getElementById('pageDisplay').innerText = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('prevBtn').disabled = (currentPage === 1);
+        document.getElementById('nextBtn').disabled = (currentPage >= totalPages);
+    }
+
+    function movePage(n) {
+        currentPage += n;
+        render();
+        window.scrollTo(0,0);
+    }
+
+    function say(txt) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(txt);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    render();
+</script>
+</body>
+</html>
